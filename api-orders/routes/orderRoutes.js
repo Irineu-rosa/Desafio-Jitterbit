@@ -9,7 +9,7 @@ router.post("/", async (req, res) => {
 
         const { numeroPedido, valorTotal, dataCriacao, items } = req.body;
         
-        // convertendo informações para inserção no banco de dados
+        // (Mapping) convertendo informações para inserção no banco de dados
         const orderId = numeroPedido.split("-")[0];
         const value = valorTotal;
         const creationDate = new Date(dataCriacao);
