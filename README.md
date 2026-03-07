@@ -1,33 +1,33 @@
-<!-- API de Gerenciamento de Pedidos (Node.js + PostgreSQL) -->
+## API de Gerenciamento de Pedidos (Node.js + PostgreSQL) ##
 Este documento descreve como instalar, configurar e utilizar a API de gerenciamento de pedidos. O projeto foi desenvolvido como parte de um teste técnico solicitado pela empresa Jitterbit.
 
-<!-- Tecnologias Utilizadas: -->
+## Tecnologias Utilizadas: ##
 Node.js
 Express.js
 PostgreSQL
 JWT (JSON Web Token) dotenv
 Postman (para testes da API)
 
-<!-- Pré-requisitos -->
+## Pré-requisitos ##
 Antes de executar o projeto é necessário possuir os seguintes softwares instalados:
 Node.js
 PostgreSQL
 Git
 Postman (opcional para testes da API) 
 
-<!-- Inicializando o Projeto Node -->
+## Inicializando o Projeto Node ##
 Para iniciar um projeto Node.js execute:
 npm init -y
 Esse comando criará o arquivo package.json responsável pelo gerenciamento das dependências do projeto.
 
-<!-- Instalação das Dependências -->
+## Instalação das Dependências ##
 Instalar as bibliotecas necessárias para o funcionamento da API:
 npm install express pg dotenv jsonwebtoken
 Descrição das dependências:
 express: framework para criação da API
 pg: biblioteca de conexão com PostgreSQL dotenv: leitura de variáveis de ambiente jsonwebtoken: geração e validação de tokens JWT 
 
-<!-- Configuração do Banco de Dados -->
+## Configuração do Banco de Dados ##
 Criar o banco de dados: CREATE DATABASE ordersdb;
 Criar as tabelas:
 CREATE TABLE "Order" (
@@ -44,7 +44,7 @@ CREATE TABLE Items (
     FOREIGN KEY (orderId) REFERENCES "Order"(orderId)
 );
 
-<!-- Configuração do Arquivo .env -->
+## Configuração do Arquivo .env ##
 Criar um arquivo chamado .env na raiz do projeto contendo:
 PORT=3000
 DB_HOST=localhost
@@ -54,12 +54,12 @@ DB_PASSWORD=123456
 DB_NAME=ordersdb
 JWT_SECRET=segredo_super_secreto
 
-<!-- Executando a API -->
+## Executando a API ##
 Para iniciar o servidor execute:
 node server.js ou npm start
 Após iniciar, a API estará disponível em: http://localhost:3000
 
-<!-- Autenticação JWT -->
+## Autenticação JWT ##
 Para acessar os endpoints protegidos é necessário gerar um token JWT.
 Endpoint de login:
 POST /login
@@ -75,7 +75,7 @@ Resposta esperada:
 Esse token deve ser enviado no header das requisições:
 Authorization: Bearer TOKEN_GERADO
 
-<!-- Endpoints Disponíveis -->
+## Endpoints Disponíveis ##
 Criar pedido
 POST /order
 Buscar pedido
@@ -87,7 +87,7 @@ PUT /order/:id
 Deletar pedido
 DELETE /order/:id
 
-<!-- Exemplo de Requisição para Criar Pedido -->
+## Exemplo de Requisição para Criar Pedido ##
 POST /order
 {
 "numeroPedido": "v10089015vdb-01",
@@ -115,7 +115,7 @@ Antes de salvar no banco, a API realiza um mapeamento dos campos para o formato 
 ]
 }
 
-<!-- Testando a API com Postman -->
+## Testando a API com Postman ##
 1.Abrir o Postman
 2.Criar uma nova requisição
 3.Selecionar o método HTTP (GET, POST, PUT ou DELETE)
@@ -127,7 +127,7 @@ Para requisições POST ou PUT: Selecionar Body -> raw -> JSON
 Adicionar o header: Content-Type: application/json
 Caso utilize autenticação: Authorization: Bearer TOKEN
 
-<!-- Observações -->
+## Observações ##
 Esta API foi desenvolvida para demonstrar conceitos de:
 -	criação de API REST
 -	integração com banco de dados PostgreSQL
